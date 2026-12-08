@@ -34,10 +34,10 @@ Record the main JavaScript bundle size from `dist/assets/*.js` after running `np
 
 | Build | Main JS bundle size | DoctorPanel separate chunk |
 |---|---:|---|
-| Before `React.lazy` | _Record baseline_ | No |
-| After `React.lazy` | _Record measured size_ | Yes, inspect `dist/assets/DoctorPanel-*.js` |
+| Before `React.lazy` | 180.40 kB (57.98 kB gzip) | No |
+| After `React.lazy` | 179.81 kB (58.17 kB gzip) | Yes: 2.07 kB (0.95 kB gzip) |
 
-Capture the build output and a browser Network panel under Slow 3G. The DoctorPanel chunk should appear only after navigating to `/doctor`.
+The before measurement was built temporarily with a static DoctorPanel import; the route was then restored to `React.lazy`. Capture the build output and a browser Network panel under Slow 3G. The DoctorPanel chunk should appear only after navigating to `/doctor`.
 
 ## Doctor list cache measurements (Task 5)
 
